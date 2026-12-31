@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { LogoMark } from "@/components/Logo";
 
 function DisplayBoard() {
   const params = useSearchParams();
@@ -23,7 +24,7 @@ function DisplayBoard() {
   return (
     <div className="wrap">
       <section className="display-shell" aria-live="polite">
-        <p className="eyebrow" style={{ color: "#f5b942" }}>{data.clinic.name} · Waiting room</p>
+        <p className="eyebrow display-brand" style={{ color: "#f5b942" }}><LogoMark size={34} idSuffix="display" /> {data.clinic.name} · Waiting room</p>
         <p style={{ fontSize: "1.3rem", margin: "8px 0 0" }}>Now serving</p>
         {data.nowServing ? (<>
           <div className="display-now" key={data.nowServing.token}>{data.nowServing.token}</div>

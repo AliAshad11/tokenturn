@@ -101,12 +101,14 @@ export default function Pricing() {
       <p className="lead">Pay directly by <strong>bank transfer or JazzCash</strong> — no card needed. Send the amount, submit your transaction ID below, and your plan is activated once the payment is verified.</p>
       {clinic && <p className="triage" role="status">Your clinic ({clinic.name}) is currently on the <strong>{planById(clinic.plan)?.name || clinic.plan || "Free"}</strong> plan.</p>}
 
-      <div className="grid-3" style={{ marginTop: 28 }}>
+      <div className="pricing-grid" style={{ marginTop: 28 }}>
         {PLANS.map((p) => (
           <article className="card" key={p.id}>
             <h2 style={{ marginTop: 0 }}>{p.name}</h2>
             <p style={{ fontSize: "2rem", fontWeight: 900, margin: "6px 0" }}>{p.pricePKR === 0 ? "Rs 0" : `${formatPKR(p.pricePKR)}/mo`}</p>
             <ul>{p.features.map((f) => <li key={f} style={{ marginBottom: 8 }}>{f}</li>)}</ul>
+            {p.comingSoon && (<><p className="hint" style={{ marginBottom: 4 }}><strong>Coming soon</strong> (not included yet):</p>
+            <ul className="coming-soon">{p.comingSoon.map((f) => <li key={f}>{f}</li>)}</ul></>)}
             {clinic?.plan === p.id
               ? <button className="btn btn-ghost" disabled>Current plan</button>
               : p.pricePKR === 0
@@ -134,8 +136,10 @@ export default function Pricing() {
             {info && !info.configured && (
               <p className="triage" role="status">Online payment details are being set up. Please <Link href="/contact">contact us</Link> to subscribe and we will share the bank/JazzCash details directly.</p>
             )}
+            <div className="pay-layout">
+            <div>
             {info?.configured && (
-              <div className="grid-2">
+              <div className="pay-details">
                 <div>
                   <h3>Bank transfer</h3>
                   <CopyRow label="Bank" value={info.bank.bankName} />
@@ -150,6 +154,7 @@ export default function Pricing() {
                 </div>
               </div>
             )}
+            </div>
             <form onSubmit={submitPayment} noValidate style={{ marginTop: 22 }}>
               <h3>Submit payment proof</h3>
               <div className="grid-2">
@@ -196,6 +201,7 @@ export default function Pricing() {
               </button>
               <p className="hint" style={{ marginTop: 10 }}>Your plan is activated after we confirm the money has arrived — usually within a few hours on working days. You will get a notification in your dashboard.</p>
             </form>
+            </div>
           </>
         )}
       </section>

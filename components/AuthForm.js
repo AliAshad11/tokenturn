@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { LogoMark } from "./Logo";
 export default function AuthForm({mode}){
  const signup=mode==="signup"; const router=useRouter();
  const [form,setForm]=useState({clinicName:"",name:"",email:"",password:""});
@@ -17,6 +18,7 @@ export default function AuthForm({mode}){
    }catch{ setStatus("Network error. Please try again."); setBusy(false); }
  }
  return(<div className="auth-shell">
+   <LogoMark size={56} className="auth-logo" idSuffix="auth" />
    <p className="eyebrow">{signup?"Create your clinic":"Welcome back"}</p>
    <h1>{signup?"Start your calm queue.":"Log in to TokenTurn."}</h1>
    <form className="card" onSubmit={submit} noValidate>

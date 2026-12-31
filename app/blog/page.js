@@ -10,7 +10,7 @@ export default function Blog(){
   <h1>Run a calmer clinic.</h1>
   <p className="lead">Short, practical guides written for receptionists, doctors and clinic owners — no jargon, no fluff.</p>
   <div className="grid-2" style={{marginTop:30}}>
-   {posts.map(p=>(<article className="card" key={p.slug}><span className="badge">{p.mins} min read</span><h2><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2><p>{p.excerpt}</p><Link className="btn btn-ghost btn-small" href={`/blog/${p.slug}`}>Read guide</Link></article>))}
+   {posts.map(p=>(<article className="card blog-card" key={p.slug}><span className="badge">{p.mins} min read</span><h2><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2><p>{p.excerpt}</p><Link className="btn btn-ghost btn-small" href={`/blog/${p.slug}`}>Read guide</Link></article>))}
   </div>
  </div>);
 }

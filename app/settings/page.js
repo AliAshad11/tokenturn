@@ -76,13 +76,13 @@ export default function Settings() {
             <section className="card" style={{ marginBottom: 22 }}>
               <h2 style={{ marginTop: 0 }}>Team members</h2>
               {users.length === 0 ? <p className="hint">No team members yet.</p> : (
-                <table className="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+                <div className="table-wrap"><table className="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
                   <tbody>{users.map((u) => (
                     <tr key={u.id}><td><strong>{u.name}</strong>{u.id === me.id ? " (you)" : ""}</td><td>{u.email}</td>
                       <td><select aria-label={`Role for ${u.name}`} value={u.role} disabled={u.id === me.id} onChange={(e) => api(`/api/users/${u.id}`, { method: "PATCH", body: JSON.stringify({ role: e.target.value }) }, "Role updated.")}>
                         <option value="admin">Admin</option><option value="receptionist">Receptionist</option><option value="doctor">Doctor</option></select></td>
                       <td>{u.id !== me.id && <button className="btn btn-ghost btn-small" onClick={() => { if (confirm(`Delete ${u.name}?`)) api(`/api/users/${u.id}`, { method: "DELETE" }, "User deleted."); }}>Delete</button>}</td></tr>
-                  ))}</tbody></table>
+                  ))}</tbody></table></div>
               )}
             </section>
 

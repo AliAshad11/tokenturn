@@ -1,7 +1,7 @@
 import Link from "next/link";
 export const metadata={title:"Reduce Patient Waiting Time at Your Clinic — 9 Changes",description:"Practical ways to reduce patient waiting time in a small clinic: honest estimates, triage, visit types, peak-hour planning and queue visibility.",alternates:{canonical:"/blog/reduce-patient-waiting-time-clinic"}};
 export default function Article(){
- return(<div className="wrap section" style={{maxWidth:820}}>
+ return(<div className="wrap section prose">
   <p className="eyebrow">Guide · 6 min read</p>
   <h1>Reduce patient waiting time at your clinic: 9 changes that actually work</h1>
   <p className="lead">You cannot clone your doctor. But most waiting-room anger is not about the wait itself — it is about uncertainty and unfairness. These nine changes attack both.</p>
