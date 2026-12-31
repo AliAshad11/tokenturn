@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7f5ee"/>
+<rect x="60" y="60" width="1080" height="510" rx="36" fill="#0b3b36"/>
+<text x="120" y="160" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#f5b942" letter-spacing="4">TOKENTURN · PREVIEW</text>
+<text x="120" y="250" font-family="Arial,sans-serif" font-size="64" font-weight="900" fill="#ffffff">Now serving</text>
+<text x="120" y="420" font-family="Arial,sans-serif" font-size="170" font-weight="900" fill="#f5b942">A-003</text>
+<rect x="700" y="180" width="380" height="84" rx="18" fill="#ffffff" opacity="0.12"/>
+<text x="730" y="235" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#ffffff">A-004 · urgent · ~12 min</text>
+<rect x="700" y="290" width="380" height="84" rx="18" fill="#ffffff" opacity="0.12"/>
+<text x="730" y="345" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#ffffff">A-005 · lab · ~22 min</text>
+<rect x="700" y="400" width="380" height="84" rx="18" fill="#ffffff" opacity="0.12"/>
+<text x="730" y="455" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#ffffff">A-006 · dental · ~27 min</text>
+<text x="120" y="520" font-family="Arial,sans-serif" font-size="30" fill="#bfe3da">Smart patient queue for small clinics</text>
+</svg>

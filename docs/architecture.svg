@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+<rect width="1200" height="680" fill="#f7f5ee"/>
+<text x="60" y="70" font-family="Arial,sans-serif" font-size="40" font-weight="900" fill="#0b3b36">TokenTurn architecture</text>
+<g font-family="Arial,sans-serif" font-size="26" font-weight="700">
+<rect x="60" y="120" width="300" height="150" rx="20" fill="#0b3b36"/>
+<text x="90" y="180" fill="#f5b942">Browser</text>
+<text x="90" y="220" fill="#ffffff" font-size="22">Marketing · Dashboard</text>
+<text x="90" y="252" fill="#ffffff" font-size="22">Display (polling 5s)</text>
+<rect x="450" y="120" width="300" height="150" rx="20" fill="#0f766e"/>
+<text x="480" y="180" fill="#ffffff">Next.js API routes</text>
+<text x="480" y="220" fill="#e0f2ef" font-size="22">Auth · Roles · Validation</text>
+<text x="480" y="252" fill="#e0f2ef" font-size="22">Smart wait / triage</text>
+<rect x="840" y="120" width="300" height="150" rx="20" fill="#f5b942"/>
+<text x="870" y="180" fill="#3a2703">Repository layer</text>
+<text x="870" y="220" fill="#3a2703" font-size="22">lib/db.js adapters</text>
+<text x="870" y="252" fill="#3a2703" font-size="22">serialised mutate()</text>
+<rect x="450" y="380" width="300" height="130" rx="20" fill="#ffffff" stroke="#d8e2dc"/>
+<text x="480" y="435" fill="#0b3b36">Local JSON file</text>
+<text x="480" y="472" fill="#3d554e" font-size="22">data/db.json (dev)</text>
+<rect x="840" y="380" width="300" height="130" rx="20" fill="#ffffff" stroke="#d8e2dc"/>
+<text x="870" y="435" fill="#0b3b36">Vercel Blob</text>
+<text x="870" y="472" fill="#3d554e" font-size="22">JSON document (prod)</text>
+</g>
+<g stroke="#0f766e" stroke-width="5" fill="none">
+<path d="M360 195 H450"/><path d="M750 195 H840"/>
+<path d="M990 270 V330 H600 V380"/><path d="M990 270 V380"/>
+</g>
+<text x="60" y="600" font-family="Arial,sans-serif" font-size="24" fill="#3d554e">Schema maps 1:1 to MongoDB/MySQL — see docs/DATABASE.md. Sessions: scrypt + HMAC cookie.</text>
+</svg>
