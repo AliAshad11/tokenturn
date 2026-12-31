@@ -7,9 +7,9 @@ TokenTurn is being built in phases over 2–4 weeks with daily progress. This fi
 - Patient queue CRUD, tokens, call-next, no-show, search/filter
 - Smart wait prediction, triage suggestions, end-of-day summary (transparent local logic)
 - Waiting-room display (polling), dashboard auto-refresh (polling)
-- Pages: home, features, dashboard, about, contact, signup, login, settings, pricing (test mode), blog/guides, privacy, 404
+- Pages: home, features, dashboard, about, contact, signup, login, settings, pricing, blog/guides, privacy, 404
 - Admin analytics, notification centre, contact inbox
-- Subscription plans + plan status in DB, admin plan assignment; online payment setup pending (contact-form + direct bank payment path)
+- Subscription plans (PKR) + manual direct payments: bank transfer/JazzCash to the owner, transaction-ID proof submission, platform-admin approval activates the plan (docs/PAYMENTS.md)
 - SEO, CI workflow, architecture/API/database docs, security headers + login rate limiting
 - Persistence: local JSON (dev) / Vercel Blob JSON (production, free tier)
 
@@ -20,7 +20,7 @@ TokenTurn is being built in phases over 2–4 weeks with daily progress. This fi
 - SMS/WhatsApp token notifications (provider decision + cost approval needed)
 
 ## Phase 3 — Payments & multi-branch
-- Real payment gateway integration (Safepay/PayFast/JazzCash/Easypaisa merchant, or Stripe if eligible) with webhook-verified plan activation once Ali provides merchant access — see docs/PAYMENTS.md; invoices, plan limits enforcement
+- Optional payment gateway integration (Safepay/PayFast/JazzCash/Easypaisa merchant, or Stripe if eligible) with webhook-verified plan activation if a merchant account is added later — manual direct payments already work; invoices, plan limits enforcement, renewal reminders
 - Multiple branches per clinic, branch switcher, consolidated analytics
 - Custom display branding, Urdu/RTL localisation
 

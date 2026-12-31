@@ -36,7 +36,7 @@ Or sign up to create your own clinic — you become its admin.
 - **Full site** — home, features, about, contact, login, sign up, dashboard, settings, pricing, blog/guides, privacy, designed 404, SEO metadata, sitemap, robots, structured data.
 - **Admin analytics** — patients today/week, average wait, peak hours chart, no-show rate, per-doctor stats.
 - **Notification centre** — urgent patient, long queue and visit-completed alerts with mark-read.
-- **Subscription plans** — Free/Pro/Clinic Plus stored per clinic; online payment setup pending, subscribe via the contact form with payment direct to the owner's bank account (see [docs/PAYMENTS.md](docs/PAYMENTS.md)). No simulated checkout.
+- **Subscription plans & direct payments** — Free/Pro (Rs 2,500/mo)/Clinic Plus (Rs 5,000/mo). Customers pay the owner directly by bank transfer or JazzCash, submit the transaction ID on the Pricing page, and the platform admin verifies and approves to activate the plan. Account details come from env vars only — see [docs/PAYMENTS.md](docs/PAYMENTS.md) and `.env.example`. No test mode, no simulated checkout.
 - **Security** — login rate limiting, security headers, input sanitisation, HttpOnly signed sessions.
 - **Accessible & responsive** — mobile/tablet/desktop, focus states, aria-live updates, reduced-motion support, loading skeletons and empty states.
 
