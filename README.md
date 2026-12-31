@@ -1,8 +1,8 @@
-# TokenTurn 🎟️
+# TokenTurn
 
-**A calm, smart patient queue for small clinics.**
+**TokenTurn gives small clinics a simple token queue: reception adds walk-in patients, each gets a token number, the doctor calls them in order, and the waiting-room screen shows whose turn it is — so nobody has to shout names or guess how long the wait is.**
 
-TokenTurn turns a crowded reception desk into a fair, visible queue: token numbers for walk-in patients, a live waiting-room display, smart wait-time predictions, triage suggestions, doctor visit notes and an end-of-day summary — free and open source.
+Built for small GP, dental, physio and specialist clinics that take walk-in patients. Example: Fatima arrives at 9:05 and gets token A-014; the waiting-room screen shows A-011 being served with an estimated 18-minute wait; she is called in at 9:23.
 
 ![TokenTurn preview](docs/preview.svg)
 *Preview artwork of the waiting-room display.*
@@ -33,10 +33,12 @@ Or sign up to create your own clinic — you become its admin.
 - **Roles & auth** — admin / receptionist / doctor, scrypt-hashed passwords, signed session cookies, server-side role checks.
 - **Settings** — clinic name, token prefix, average consultation minutes, team management, profile & password change.
 - **Contact inbox** — public contact form stored via API; admins read/reply-manage in the dashboard.
-- **Full site** — home, features, about, contact, login, sign up, dashboard, settings, pricing, blog/guides, privacy, designed 404, SEO metadata, sitemap, robots, structured data.
+- **Full site** — home, how-it-works, features, pricing, FAQ, about, contact, login, sign up, forgot/reset password, dashboard, settings, admin, blog/guides, privacy, terms, refund policy, designed 404, SEO metadata, sitemap, robots, structured data.
 - **Admin analytics** — patients today/week, average wait, peak hours chart, no-show rate, per-doctor stats.
 - **Notification centre** — urgent patient, long queue and visit-completed alerts with mark-read.
-- **Subscription plans & direct payments** — Free/Pro (Rs 2,500/mo)/Clinic Plus (Rs 5,000/mo). Customers pay the owner directly by bank transfer or JazzCash, submit the transaction ID on the Pricing page, and the platform admin verifies and approves to activate the plan. Account details come from env vars only — see [docs/PAYMENTS.md](docs/PAYMENTS.md) and `.env.example`. No test mode, no simulated checkout.
+- **Subscriptions via Paddle** — Free / Pro ($9/mo) / Clinic Plus ($19/mo). Paddle is the merchant of record: hosted checkout, automatic renewals with customer consent, customer portal for card updates/cancellation, webhook-verified activation, refunds through Paddle. TokenTurn never collects or stores card or bank details. Sandbox-first setup in [docs/PAYMENTS.md](docs/PAYMENTS.md).
+- **Password reset & platform admin** — hashed, expiring reset tokens with no account enumeration; owner admin panel for clinics, users, subscriptions, payment events, messages and email log.
+- **Transactional email (Resend)** — payment receipt + owner notification, contact-form owner/acknowledgement, welcome, password reset, failed payment and cancellation emails. Without a Resend key, emails are logged as skipped — never faked.
 - **Security** — login rate limiting, security headers, input sanitisation, HttpOnly signed sessions.
 - **Accessible & responsive** — mobile/tablet/desktop, focus states, aria-live updates, reduced-motion support, loading skeletons and empty states.
 
@@ -63,8 +65,13 @@ Or sign up to create your own clinic — you become its admin.
 | GET/PUT | `/api/settings` | User / admin for clinic | Profile, password, clinic settings |
 | GET/POST | `/api/users` | Admin | List / add team members |
 | PATCH/DELETE | `/api/users/:id` | Admin | Change role / delete user |
-| POST | `/api/messages` | Public | Contact form |
+| POST | `/api/messages` | Public | Contact form (honeypot + rate limit + emails) |
 | GET/PATCH/DELETE | `/api/messages[/:id]` | Admin | Contact inbox |
+| POST | `/api/auth/forgot` · `/api/auth/reset` | Public | Password reset |
+| POST | `/api/billing/checkout` · `/api/billing/portal` | Clinic admin | Paddle hosted checkout / customer portal |
+| GET | `/api/billing/status` | Staff | Plan + subscription status |
+| POST | `/api/webhooks/paddle` | Paddle (signed) | Subscription/payment events |
+| GET | `/api/admin/overview` | Platform admin | Clinics, users, payments, messages, email log |
 
 ## Run locally
 ```bash
@@ -80,10 +87,31 @@ npm run build   # production build
 npm start       # production server
 ```
 
+## Environment variables
+Copy `.env.example` to `.env.local` locally; set the same names in Vercel for production. Never commit real values.
+
+| Variable | Purpose |
+|---|---|
+| `SESSION_SECRET` | Session signing (long random string, required in production) |
+| `NEXT_PUBLIC_SITE_URL` | Public URL for email/checkout links |
+| `PLATFORM_ADMIN_EMAIL` / `OWNER_EMAIL` | Platform admin panel access / owner notifications |
+| `PADDLE_ENV` | `sandbox` first, `production` when live |
+| `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET` | Paddle API + webhook signature secret |
+| `PADDLE_PRICE_PRO`, `PADDLE_PRICE_CLINIC_PLUS` | Paddle price IDs |
+| `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` | Paddle client-side token |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email (unset = logged as skipped) |
+| `BLOB_READ_WRITE_TOKEN` | Production persistence (set by connecting a Vercel Blob store) |
+
+## Test payments & email (sandbox)
+1. Follow the Paddle sandbox steps in [docs/PAYMENTS.md](docs/PAYMENTS.md): sandbox account, product + $9/$19 prices, webhook destination `https://tokenturn.vercel.app/api/webhooks/paddle`, env vars, redeploy.
+2. Sign up as a clinic admin and subscribe with a Paddle test card (4242 4242 4242 4242). Verify the plan activates only after the webhook, then test portal cancellation and a refund.
+3. Email: create a Resend account, verify a sending domain, set `RESEND_API_KEY` + `EMAIL_FROM`, then submit the contact form and a sandbox payment and confirm both customer and owner emails arrive. Check the admin panel email log for `sent`/`skipped` status.
+4. Google Search Console: add the property `https://tokenturn.vercel.app`, verify ownership (DNS or HTML tag), submit `https://tokenturn.vercel.app/sitemap.xml`.
+
 ## Deploy (Vercel, free)
 1. Import the repository into Vercel.
-2. Create a **Blob store** (Storage → Blob) and connect it — this sets `BLOB_READ_WRITE_TOKEN` for production persistence.
-3. Set environment variable `SESSION_SECRET` to a long random value (required in production; a dev fallback exists for local use only).
+2. Create a **private Blob store** (Storage → Blob) and connect it — this sets `BLOB_READ_WRITE_TOKEN`.
+3. Set the environment variables above.
 4. Deploy. The waiting-room display for the demo clinic is at `/display`; each clinic's display is `/display?clinic=<clinicId>` (shown in Settings).
 
 ## Architecture

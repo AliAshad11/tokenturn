@@ -9,7 +9,9 @@ TokenTurn is being built in phases over 2–4 weeks with daily progress. This fi
 - Waiting-room display (polling), dashboard auto-refresh (polling)
 - Pages: home, features, dashboard, about, contact, signup, login, settings, pricing, blog/guides, privacy, 404
 - Admin analytics, notification centre, contact inbox
-- Subscription plans (PKR) + manual direct payments: bank transfer/JazzCash to the owner, transaction-ID proof submission, platform-admin approval activates the plan (docs/PAYMENTS.md)
+- Subscription plans via Paddle Billing hosted checkout (merchant of record, auto-renew, webhook-verified activation, customer portal, refunds) — sandbox first, see docs/PAYMENTS.md
+- Password reset, platform admin panel, Resend transactional email (receipts, contact, welcome, reset, failed payment, cancellation)
+- Purpose-led pages: how-it-works with worked example, FAQ, terms, refund policy
 - SEO, CI workflow, architecture/API/database docs, security headers + login rate limiting
 - Persistence: local JSON (dev) / Vercel Blob JSON (production, free tier)
 
@@ -19,8 +21,8 @@ TokenTurn is being built in phases over 2–4 weeks with daily progress. This fi
 - Appointment scheduling alongside walk-ins, doctor calendars
 - SMS/WhatsApp token notifications (provider decision + cost approval needed)
 
-## Phase 3 — Payments & multi-branch
-- Optional payment gateway integration (Safepay/PayFast/JazzCash/Easypaisa merchant, or Stripe if eligible) with webhook-verified plan activation if a merchant account is added later — manual direct payments already work; invoices, plan limits enforcement, renewal reminders
+## Phase 3 — Billing depth & multi-branch
+- Plan limits enforcement, renewal reminder emails, annual pricing, optional Safepay PKR checkout
 - Multiple branches per clinic, branch switcher, consolidated analytics
 - Custom display branding, Urdu/RTL localisation
 

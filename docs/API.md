@@ -24,11 +24,17 @@ Auth uses an HttpOnly signed session cookie (`tt_session`) set by signup/login.
 - `GET /api/settings` · `PUT /api/settings` `{action:"profile"|"password"|"clinic", ...}`
 - `GET/POST /api/users` (admin) · `PATCH/DELETE /api/users/:id` (admin, self-protection safeguards)
 - `GET /api/notifications` · `PATCH /api/notifications` `{id?}` mark read (all when no id)
-- `GET /api/billing/payment-info` (clinic admin) → bank/JazzCash details from env vars, or `{configured:false}`; includes plans + `isPlatformAdmin`
-- `POST /api/billing/payment-request` (clinic admin) `{plan,method:"bank"|"jazzcash",transactionId,senderName,senderPhone?,note?}` → 201 pending request; amount from plan price; duplicate transaction ID → 409
-- `GET /api/billing/payment-requests` (clinic admin: own clinic; platform admin `PLATFORM_ADMIN_EMAIL`: all clinics)
-- `PATCH /api/billing/payment-requests/:id` (platform admin only) `{status:"approved"|"rejected"}` — approval activates the clinic plan; both notify the clinic
-- `POST /api/billing/plan` (platform admin only) `{plan}` — manual plan assignment after payment verification (docs/PAYMENTS.md)
+
+## Billing (Paddle)
+- `POST /api/billing/checkout` (clinic admin) `{plan:"pro"|"clinic-plus"}` → `{configured:true,url}` Paddle hosted checkout · 503 `{configured:false}` when Paddle env unset
+- `GET /api/billing/status` (staff) → `{configured, plan, subscriptionStatus, cancelAtPeriodEnd, hasPaddleSubscription, hasPaddleCustomer, isPlatformAdmin, plans}`
+- `POST /api/billing/portal` (clinic admin) → `{url}` Paddle customer portal · 503 when unavailable
+- `POST /api/billing/plan` (platform admin only) `{plan, clinicId?}` — manual plan assignment
+- `POST /api/webhooks/paddle` — Paddle-signed events only (401 bad signature); subscription/transaction/adjustment handling, idempotent
+
+## Platform admin
+- `GET /api/admin/overview` (platform admin `PLATFORM_ADMIN_EMAIL`) → clinics, users, payment events, messages, email log, totals
+- `PATCH /api/admin/clinics/:id` (platform admin) `{plan?, disabled?}`
 
 ## Contact
-- `POST /api/messages` (public) · `GET /api/messages` (admin) · `PATCH/DELETE /api/messages/:id` (admin)
+- `POST /api/messages` (public, honeypot `website` + rate limit; owner + acknowledgement emails) · `GET /api/messages` (admin) · `PATCH/DELETE /api/messages/:id` (admin)

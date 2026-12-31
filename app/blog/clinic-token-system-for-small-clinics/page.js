@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata={title:"Clinic Token System for Small Clinics — Setup Guide",description:"Set up a clinic token system for a small clinic: token numbers, waiting-room display, urgent priority and honest wait times.",alternates:{canonical:"/blog/clinic-token-system-for-small-clinics"}};
+export const metadata={title:"Clinic Token System for Small Clinics — Setup Guide",description:"Set up a clinic token system for a small clinic: token numbers, waiting-room display, urgent priority and honest wait times.",alternates:{canonical:"/blog/clinic-token-system-for-small-clinics"},openGraph:{type:"article",url:"https://tokenturn.vercel.app/blog/clinic-token-system-for-small-clinics",siteName:"TokenTurn",title:"Clinic Token System for Small Clinics — Setup Guide",description:"Set up a clinic token system for a small clinic: token numbers, waiting-room display, urgent priority and honest wait times.",images:[{url:"/og-image.svg",width:1200,height:630,alt:"TokenTurn waiting-room queue board"}]}};
 export default function Article(){
  return(<div className="wrap section prose">
   <p className="eyebrow">Guide · 5 min read</p>

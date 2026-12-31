@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const metadata={title:"Reduce Patient Waiting Time at Your Clinic — 9 Changes",description:"Practical ways to reduce patient waiting time in a small clinic: honest estimates, triage, visit types, peak-hour planning and queue visibility.",alternates:{canonical:"/blog/reduce-patient-waiting-time-clinic"}};
+export const metadata={title:"Reduce Patient Waiting Time at Your Clinic — 9 Changes",description:"Practical ways to reduce patient waiting time in a small clinic: honest estimates, triage, visit types, peak-hour planning and queue visibility.",alternates:{canonical:"/blog/reduce-patient-waiting-time-clinic"},openGraph:{type:"article",url:"https://tokenturn.vercel.app/blog/reduce-patient-waiting-time-clinic",siteName:"TokenTurn",title:"Reduce Patient Waiting Time at Your Clinic — 9 Changes",description:"Practical ways to reduce patient waiting time in a small clinic: honest estimates, triage, visit types, peak-hour planning and queue visibility.",images:[{url:"/og-image.svg",width:1200,height:630,alt:"TokenTurn waiting-room queue board"}]}};
 export default function Article(){
  return(<div className="wrap section prose">
   <p className="eyebrow">Guide · 6 min read</p>
