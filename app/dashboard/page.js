@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { VISIT_TYPES, suggestPriority } from "@/lib/smart";
 
@@ -22,6 +22,21 @@ export default function Dashboard() {
   const [form, setForm] = useState({ name: "", phone: "", reason: "", visitType: "general", priority: "normal" });
   const [priorityTouched, setPriorityTouched] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  const callNext = useRef(null);
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (event.key !== "n" && event.key !== "N") return;
+      if (event.target.isContentEditable || event.target.closest?.("input, textarea, select, [role=textbox], dialog")) return;
+      // Use the native button so loading and queue state also gate the shortcut.
+      callNext.current?.click();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const showToast = (text, ok = true) => { setToast({ text, ok }); setTimeout(() => setToast(null), 4200); };
 
@@ -99,7 +114,7 @@ export default function Dashboard() {
         </div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Link className="btn btn-ghost" href={`/display?clinic=${clinic?.id || "demo-clinic"}`}>Open waiting-room display</Link>
-          <button className="btn btn-amber" disabled={busy || !waiting.length || Boolean(current)} onClick={() => api("/api/patients/call-next", { method: "POST" }, "Next patient called.")}>Call next patient</button>
+          <button ref={callNext} aria-keyshortcuts="N" className="btn btn-amber" disabled={busy || !waiting.length || Boolean(current)} onClick={() => api("/api/patients/call-next", { method: "POST" }, "Next patient called.")}>Call next patient <kbd>N</kbd></button>
         </div>
       </div>
 
@@ -141,7 +156,7 @@ export default function Dashboard() {
                 <div className="field"><label htmlFor="visit-notes">Visit notes</label>
                   <textarea id="visit-notes" value={notes[current.id] ?? current.notes ?? ""} onChange={(e) => setNotes({ ...notes, [current.id]: e.target.value })} placeholder="Diagnosis, advice, follow-up…" /></div>
                 <button className="btn" disabled={busy} onClick={() => api(`/api/patients/${current.id}`, { method: "PATCH", body: JSON.stringify({ status: "done", notes: notes[current.id] ?? current.notes ?? "" }) }, "Visit completed.")}>Complete visit</button>
-              </>) : <div className="empty"><p>No patient in consultation.</p><button className="btn btn-amber" disabled={!waiting.length || busy} onClick={() => api("/api/patients/call-next", { method: "POST" }, "Next patient called.")}>Call next patient</button></div>}
+              </>) : <div className="empty"><p>No patient in consultation.</p><button className="btn btn-amber" disabled={!waiting.length || busy} onClick={() => api("/api/patients/call-next", { method: "POST" }, "Next patient called.")}>Call next patient <kbd>N</kbd></button></div>}
             </section>
           )}
 
