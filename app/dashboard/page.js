@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Icon from "@/components/Icons";
 import Link from "next/link";
 import { VISIT_TYPES, suggestPriority } from "@/lib/smart";
 
@@ -92,7 +93,7 @@ export default function Dashboard() {
     if (data) setEditing(null);
   }
 
-  if (patients === null) return (<div className="wrap section"><div className="skeleton" style={{ height: 44, marginBottom: 16 }} /><div className="skeleton" style={{ height: 220 }} /><p className="hint">Loading your queue…</p></div>);
+  if (patients === null) return (<div className="wrap section" aria-busy="true"><div className="skeleton" style={{ height: 44, maxWidth: 340, marginBottom: 18 }} /><div className="stats">{[0,1,2,3].map((i) => <div className="skeleton" key={i} style={{ height: 92 }} />)}</div><div className="dash-grid"><div className="skeleton" style={{ height: 320 }} /><div>{[0,1,2].map((i) => <div className="skeleton" key={i} style={{ height: 96, marginBottom: 12 }} />)}</div></div><p className="hint">Loading your queue…</p></div>);
   if (!me) return (<div className="wrap section"><div className="empty"><h1>Please log in</h1><p>Your clinic queue is waiting behind a login.</p><p><Link className="btn btn-amber" href="/login">Log in</Link>{" "}<Link className="btn btn-ghost" href="/signup">Create your clinic</Link></p></div></div>);
 
   const waiting = patients.filter((p) => p.status === "waiting");
@@ -133,7 +134,7 @@ export default function Dashboard() {
               <div className="field"><label htmlFor="pname">Patient name *</label><input id="pname" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Fatima Noor" /></div>
               <div className="field"><label htmlFor="pphone">Phone (optional)</label><input id="pphone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+92 300 1234567" /></div>
               <div className="field"><label htmlFor="preason">Reason for visit *</label><input id="preason" required value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} placeholder="Fever since yesterday" /></div>
-              {form.reason.trim().length > 2 && <p className={`triage ${triage.priority === "urgent" ? "urgent" : ""}`} role="status">🧠 {triage.explanation}</p>}
+              {form.reason.trim().length > 2 && <p className={`triage ${triage.priority === "urgent" ? "urgent" : ""}`} role="status">{triage.explanation}</p>}
               <div className="grid-2">
                 <div className="field"><label htmlFor="pvisit">Visit type</label>
                   <select id="pvisit" value={form.visitType} onChange={(e) => setForm({ ...form, visitType: e.target.value })}>
@@ -161,14 +162,14 @@ export default function Dashboard() {
           )}
 
           <section className="card" style={{ marginBottom: 22 }}>
-            <h2 style={{ marginTop: 0 }}>🌙 End-of-day summary</h2>
+            <h2 className="card-title" style={{ marginTop: 0 }}><Icon name="moon" /> End-of-day summary</h2>
             {summary ? <p className="summary-text">{summary.text}</p> : <p className="hint">Summary will appear once patients arrive.</p>}
             <button className="btn btn-ghost btn-small" onClick={load}>Refresh summary</button>
           </section>
 
           <section className="card" style={{ marginBottom: 22 }}>
-            <h2 style={{ marginTop: 0 }}>🔔 Notifications {notifications.some((n) => !n.read) && <span className="badge badge-amber">{notifications.filter((n) => !n.read).length} new</span>}</h2>
-            {notifications.length === 0 ? <p className="hint">No notifications yet. Urgent patients, long queues and completed visits appear here.</p> : (<>
+            <h2 className="card-title" style={{ marginTop: 0 }}><Icon name="bell" /> Notifications {notifications.some((n) => !n.read) && <span className="badge badge-amber">{notifications.filter((n) => !n.read).length} new</span>}</h2>
+            {notifications.length === 0 ? <div className="empty empty-small"><Icon name="bell" size={28} /><p><strong>All quiet.</strong><br />Urgent patients, long queues and completed visits will appear here.</p></div> : (<>
               {notifications.slice(0, 6).map((n) => (
                 <article key={n.id} style={{ borderBottom: "1px solid var(--border)", padding: "10px 0", opacity: n.read ? 0.65 : 1 }}>
                   <strong>{n.title}</strong> {!n.read && <span className="badge">New</span>}
@@ -182,19 +183,19 @@ export default function Dashboard() {
 
           {me.role === "admin" && analyticsData && (
             <section className="card" style={{ marginBottom: 22 }}>
-              <h2 style={{ marginTop: 0 }}>📊 Analytics (last 7 days)</h2>
+              <h2 className="card-title" style={{ marginTop: 0 }}><Icon name="chart" /> Analytics (last 7 days)</h2>
               <div className="stats" style={{ gridTemplateColumns: "1fr 1fr", marginBottom: 14 }}>
                 <div className="stat"><strong>{analyticsData.today}</strong><span>Patients today</span></div>
                 <div className="stat"><strong>{analyticsData.week}</strong><span>Patients this week</span></div>
                 <div className="stat"><strong>{analyticsData.avgWait} min</strong><span>Average wait</span></div>
                 <div className="stat"><strong>{analyticsData.noShowRate}%</strong><span>No-show rate</span></div>
               </div>
-              <h3>Peak hours</h3>
+              <h3>Peak hours <span className="hint">(patients arriving per hour)</span></h3>
               {analyticsData.peakHours.length ? analyticsData.peakHours.map((h) => (
                 <div key={h.hour} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 7 }}>
                   <span style={{ width: 86 }}>{String(h.hour).padStart(2, "0")}:00</span>
                   <span style={{ height: 14, borderRadius: 7, background: "var(--teal)", width: `${Math.max(8, (h.count / analyticsData.peakHours[0].count) * 100)}%` }} aria-hidden="true" />
-                  <strong>{h.count}</strong>
+                  <strong>{h.count} patient{h.count === 1 ? "" : "s"}</strong>
                 </div>
               )) : <p className="hint">No arrivals recorded yet.</p>}
               <h3>By visit type</h3>
@@ -214,7 +215,7 @@ export default function Dashboard() {
                   <p className="hint">{m.name} · {m.email} · {new Date(m.createdAt).toLocaleString()}</p>
                   <div style={{ display: "flex", gap: 8 }}>
                     <button className="btn btn-ghost btn-small" onClick={() => api(`/api/messages/${m.id}`, { method: "PATCH", body: JSON.stringify({ read: !m.read }) })}>{m.read ? "Mark unread" : "Mark read"}</button>
-                    <button className="btn btn-ghost btn-small" onClick={() => api(`/api/messages/${m.id}`, { method: "DELETE" }, "Message deleted.")}>Delete</button>
+                    <button className="btn btn-ghost btn-small" onClick={() => api(`/api/messages/${m.id}`, { method: "DELETE" }, "Message deleted.")}><Icon name="trash" size={16} /> Delete</button>
                   </div>
                 </article>
               ))}
@@ -266,7 +267,7 @@ export default function Dashboard() {
                   {canManage && p.status === "waiting" && <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => api(`/api/patients/${p.id}`, { method: "PATCH", body: JSON.stringify({ status: "no-show" }) }, "Marked as no-show.")}>No-show</button>}
                   {canManage && (p.status === "done" || p.status === "no-show") && <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => api(`/api/patients/${p.id}`, { method: "PATCH", body: JSON.stringify({ status: "waiting" }) }, "Returned to waiting.")}>Back to waiting</button>}
                   {canManage && <button className="btn btn-ghost btn-small" onClick={() => setEditing({ ...p })}>Edit</button>}
-                  {canManage && <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => { if (confirm(`Delete ${p.token} (${p.name})?`)) api(`/api/patients/${p.id}`, { method: "DELETE" }, "Patient removed."); }}>Delete</button>}
+                  {canManage && <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => { if (confirm(`Delete ${p.token} (${p.name})?`)) api(`/api/patients/${p.id}`, { method: "DELETE" }, "Patient removed."); }}><Icon name="trash" size={16} /> Delete</button>}
                 </div>
               </div>
               <span className={`badge ${p.status === "done" ? "badge-green" : p.status === "in-consultation" ? "badge-amber" : ""}`}>{p.status.replace("-", " ")}</span>

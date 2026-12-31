@@ -24,7 +24,11 @@ Auth uses an HttpOnly signed session cookie (`tt_session`) set by signup/login.
 - `GET /api/settings` · `PUT /api/settings` `{action:"profile"|"password"|"clinic", ...}`
 - `GET/POST /api/users` (admin) · `PATCH/DELETE /api/users/:id` (admin, self-protection safeguards)
 - `GET /api/notifications` · `PATCH /api/notifications` `{id?}` mark read (all when no id)
-- `POST /api/billing/plan` (admin) `{plan}` — manual plan assignment after offline payment; no online checkout yet (docs/PAYMENTS.md)
+- `GET /api/billing/payment-info` (clinic admin) → bank/JazzCash details from env vars, or `{configured:false}`; includes plans + `isPlatformAdmin`
+- `POST /api/billing/payment-request` (clinic admin) `{plan,method:"bank"|"jazzcash",transactionId,senderName,senderPhone?,note?}` → 201 pending request; amount from plan price; duplicate transaction ID → 409
+- `GET /api/billing/payment-requests` (clinic admin: own clinic; platform admin `PLATFORM_ADMIN_EMAIL`: all clinics)
+- `PATCH /api/billing/payment-requests/:id` (platform admin only) `{status:"approved"|"rejected"}` — approval activates the clinic plan; both notify the clinic
+- `POST /api/billing/plan` (platform admin only) `{plan}` — manual plan assignment after payment verification (docs/PAYMENTS.md)
 
 ## Contact
 - `POST /api/messages` (public) · `GET /api/messages` (admin) · `PATCH/DELETE /api/messages/:id` (admin)

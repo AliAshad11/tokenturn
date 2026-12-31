@@ -1,17 +1,18 @@
 import Link from "next/link";
+import Icon from "@/components/Icons";
 export const metadata={title:"TokenTurn — Smart Patient Queue for Small Clinics",alternates:{canonical:"/"}};
 const features=[
- ["🎟️","Tokens without shouting","Every walk-in gets a clear token like A-014. Patients watch the board instead of crowding the desk."],
- ["⏱️","Honest wait predictions","TokenTurn learns your real consultation times by visit type and tells each patient roughly how long they will wait."],
- ["🚨","Smart triage suggestions","Red-flag words like chest pain or breathing trouble suggest urgent priority instantly — staff always make the final call."],
- ["📺","Waiting-room display","A big, private display shows now-serving and next tokens. No full names on screen, auto-refreshing."],
- ["🩺","Doctor view","Current patient, visit notes and today's history in one calm screen."],
- ["🌙","End-of-day summary","Patients seen, average wait, peak hour and no-shows written as a readable summary."],
+ ["ticket","Tokens without shouting","Every walk-in gets a clear token like A-014. Patients watch the board instead of crowding the desk."],
+ ["clock","Honest wait predictions","TokenTurn learns your real consultation times by visit type and tells each patient roughly how long they will wait."],
+ ["alert","Smart triage suggestions","Red-flag words like chest pain or breathing trouble suggest urgent priority instantly — staff always make the final call."],
+ ["monitor","Waiting-room display","A big, private display shows now-serving and next tokens. No full names on screen, auto-refreshing."],
+ ["stethoscope","Doctor view","Current patient, visit notes and today's history in one calm screen."],
+ ["moon","End-of-day summary","Patients seen, average wait, peak hour and no-shows written as a readable summary."],
 ];
 export default function Home(){
  return(<div className="wrap">
   <section className="hero">
-   <div className="fade-up">
+   <div>
     <p className="eyebrow">For small clinics, big calm</p>
     <h1>The patient queue, finally under control.</h1>
     <p className="lead">TokenTurn turns a crowded reception desk into a fair, visible queue — token numbers, a live waiting-room board, smart wait predictions and triage suggestions, built for small clinics that cannot afford chaos.</p>
@@ -34,7 +35,7 @@ export default function Home(){
     <p className="eyebrow">Why clinics love it</p>
     <h2>Everything a busy reception needs</h2>
     <div className="grid-3">
-      {features.map(([icon,title,text])=>(<article className="card feature-card" key={title}><div className="feature-icon" aria-hidden="true">{icon}</div><h3>{title}</h3><p>{text}</p></article>))}
+      {features.map(([icon,title,text])=>(<article className="card feature-card" key={title}><div className="feature-icon"><Icon name={icon} size={26} /></div><h3>{title}</h3><p>{text}</p></article>))}
     </div>
   </section>
   <section className="section">

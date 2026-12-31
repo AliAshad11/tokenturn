@@ -1,22 +1,69 @@
-# TokenTurn payments — current state and integration point
+# TokenTurn payments — manual direct-to-bank flow
 
-## Current state (honest)
-- There is **no online checkout and no test-mode/simulated payment** in TokenTurn.
-- Subscription plans (Free / Pro / Clinic Plus) and each clinic's current plan are stored in the database (`clinics.plan`).
-- To subscribe today, a clinic uses the working contact form; payment is arranged **directly to the owner's bank account**, and an admin then assigns the plan in the app (`POST /api/billing/plan`, admin-only, clearly labelled as manual assignment — it never charges anything).
+## How subscriptions are paid today (real money, no test mode)
+There is **no card checkout, no gateway and no simulated/test payment** in
+TokenTurn. Customers pay the owner **directly** and the owner verifies before
+activating:
 
-## Real gateway integration (next phase)
-Once Ali provides merchant account access, integrate ONE real gateway, in order of local fit:
-1. **Safepay** or **PayFast (Pakistan)** — cards + local wallets, PKR settlement to a Pakistani bank account.
-2. **JazzCash / Easypaisa** merchant APIs — mobile-wallet payments common for small clinics in Pakistan.
-3. **Stripe** — only if a supported-country entity/account is available.
+1. A clinic admin logs in and opens **Pricing**. The page shows the owner's
+   bank account and JazzCash number (with copy buttons) and the exact plan
+   amount in PKR (plan prices live in `lib/plans.js`).
+2. The customer sends the amount by **bank transfer or JazzCash** to the
+   owner's account — the money goes straight to the owner, TokenTurn never
+   touches it.
+3. The customer submits payment proof on the Pricing page: plan, method,
+   **transaction ID** from the receipt, sender name/phone, optional note
+   (`POST /api/billing/payment-request`, clinic admin only). The amount is
+   taken from the plan price server-side. A transaction ID that is already
+   pending/approved is rejected (`409`), so one receipt cannot activate two
+   subscriptions.
+4. The **platform admin** (the user whose email matches `PLATFORM_ADMIN_EMAIL`)
+   sees a review queue on the Pricing page with every clinic's requests.
+5. The owner checks the bank/JazzCash account: if the amount arrived with
+   that transaction ID, **Approve** — the clinic's plan activates immediately
+   and the clinic gets a dashboard notification. If it did not arrive,
+   **Reject** — the plan does not change and the clinic is notified to check
+   the transaction ID and resubmit.
+6. Clinic admins can see their own requests and statuses (pending / approved /
+   rejected) on the Pricing page. Only the platform admin can approve, reject,
+   or manually assign a plan (`POST /api/billing/plan`); clinic admins cannot
+   upgrade themselves.
 
-### Integration design
-- `POST /api/billing/checkout` (to be created then) creates a gateway checkout session for the chosen plan; the browser redirects to the gateway's hosted page. Card/wallet details never touch TokenTurn servers.
-- `POST /api/billing/webhook` verifies the gateway signature, and only on a verified `payment_succeeded` event sets `clinics.plan`, `planRenewsAt`, and writes a `payments` record (gateway id, amount, currency, status). Unverified or failed events never change a plan.
-- Secrets (`*_API_KEY`, webhook secret) live only in environment variables / secure vault — never in code, never committed. Test keys are used only against the gateway's own sandbox during development and are never presented to users as real payments.
-- Failed/expired renewals downgrade to Free after a grace period, with notifications to clinic admins.
-- Refunds and invoices are handled through the gateway dashboard initially, then surfaced in Settings.
+Payment requests are stored in the `paymentRequests` collection
+(`{id, clinicId, plan, amount, currency, method, transactionId, senderName,
+senderPhone, note, status, createdAt, reviewedAt, reviewedBy}`).
 
-### What Ali needs to provide
-- Merchant account (Safepay/PayFast/JazzCash/Easypaisa) with API keys entered via the secure vault, and the bank account for settlement configured inside the gateway — bank details are never stored in this codebase.
+## Configuration (environment variables only)
+Account details are **never hardcoded** — this is a public repository. Set
+these in the hosting provider's env settings (Vercel → Project → Settings →
+Environment Variables), then redeploy:
+
+| Variable | Meaning |
+|---|---|
+| `PAYMENT_BANK_NAME` | Bank name shown to customers |
+| `PAYMENT_ACCOUNT_TITLE` | Account title shown to customers |
+| `PAYMENT_ACCOUNT_NUMBER` | Bank account number |
+| `PAYMENT_IBAN` | IBAN |
+| `PAYMENT_JAZZCASH_NUMBER` | JazzCash number |
+| `PLATFORM_ADMIN_EMAIL` | Owner's login email — can review/approve payments |
+
+If none of the payment variables are set, the Pricing page honestly shows
+"payment details are being set up" with a contact link instead of fake
+details. See `.env.example` for placeholder names. The owner must also have a
+TokenTurn account with `PLATFORM_ADMIN_EMAIL` as its email (sign up normally,
+then set the env var to that email).
+
+## Verification checklist for the owner
+- Match **amount + transaction ID + sender name** against the bank/JazzCash
+  statement before approving. Never approve from a screenshot alone.
+- Approve promptly; the customer is waiting for activation.
+- If a customer says they paid but nothing arrived, reject with the
+  notification guiding them to re-check the transaction ID, and ask them to
+  contact support with the receipt.
+
+## Future gateway option
+If/when a merchant account exists (Safepay/PayFast Pakistan, JazzCash/Easypaisa
+merchant, or Stripe if eligible), add a hosted checkout + signature-verified
+webhook that writes the same kind of payment record and activates the plan
+only on a verified `payment_succeeded` event. Keys stay in env vars/secure
+vault. The manual flow above can remain as a fallback.

@@ -1,5 +1,7 @@
 import "./globals.css";
 import Header from "@/components/Header";
+import AuthProvider from "@/components/AuthProvider";
+import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
 
 const site = "https://tokenturn.vercel.app";
@@ -30,9 +32,12 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <AuthProvider>
+          <ScrollToTop />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

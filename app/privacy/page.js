@@ -1,7 +1,7 @@
 import Link from "next/link";
 export const metadata={title:"Privacy",description:"How TokenTurn handles clinic and patient data: privacy-safe display, hashed passwords, no selling data.",alternates:{canonical:"/privacy"}};
 export default function Privacy(){
- return(<div className="wrap section" style={{maxWidth:820}}>
+ return(<div className="wrap section prose">
   <p className="eyebrow">Privacy</p>
   <h1>Your patients' privacy comes first.</h1>
   <p className="lead">TokenTurn is built for small clinics, and the rules below are enforced in the product, not just promised here.</p>

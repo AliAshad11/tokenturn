@@ -1,7 +1,7 @@
 import Link from "next/link";
 export const metadata={title:"Clinic Token System for Small Clinics — Setup Guide",description:"Set up a clinic token system for a small clinic: token numbers, waiting-room display, urgent priority and honest wait times.",alternates:{canonical:"/blog/clinic-token-system-for-small-clinics"}};
 export default function Article(){
- return(<div className="wrap section" style={{maxWidth:820}}>
+ return(<div className="wrap section prose">
   <p className="eyebrow">Guide · 5 min read</p>
   <h1>Clinic token system for small clinics: a practical setup guide</h1>
   <p className="lead">A token system sounds like hospital equipment. In a small clinic it is simply this: every patient gets a number, everyone can see whose turn it is, and urgent cases jump the queue openly instead of secretly.</p>
