@@ -6,6 +6,15 @@ import Logo from "./Logo";
 import Icon from "./Icons";
 import { useAuth } from "./AuthProvider";
 
+const NAV = [
+  ["/how-it-works", "How it works"],
+  ["/features", "Features"],
+  ["/pricing", "Pricing"],
+  ["/faq", "FAQ"],
+  ["/blog", "Blog"],
+  ["/contact", "Contact"],
+];
+
 export default function Header() {
   const { user, setUser } = useAuth();
   const [open, setOpen] = useState(false);
@@ -30,6 +39,8 @@ export default function Header() {
     router.refresh();
   }
 
+  const current = (href) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
+
   return (
     <header className="site-header">
       <Link href="/" className="brand" aria-label="TokenTurn home">
@@ -46,25 +57,22 @@ export default function Header() {
         <Icon name={open ? "close" : "menu"} size={26} />
       </button>
       <nav id="site-nav" aria-label="Main" className={open ? "nav-open" : ""}>
-        <Link href="/features">Features</Link>
-        <Link href="/display">Waiting room</Link>
-        <Link href="/pricing">Pricing</Link>
-        <Link href="/blog">Guides</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
+        {NAV.map(([href, label]) => (
+          <Link key={href} href={href} aria-current={current(href)}>{label}</Link>
+        ))}
         {user === undefined ? (
           <span className="nav-auth-placeholder" aria-hidden="true" />
         ) : user ? (
           <>
-            <Link href="/dashboard">Dashboard</Link>
-            <Link href="/settings">Settings</Link>
+            <Link href="/dashboard" aria-current={current("/dashboard")}>Dashboard</Link>
+            <Link href="/settings" aria-current={current("/settings")}>Settings</Link>
             <button className="btn btn-ghost btn-small" onClick={logout}>
               Log out ({user.name.split(" ")[0]})
             </button>
           </>
         ) : (
           <>
-            <Link href="/login">Log in</Link>
+            <Link href="/login" aria-current={current("/login")}>Log in</Link>
             <Link href="/signup" className="btn btn-amber btn-small">Start free</Link>
           </>
         )}

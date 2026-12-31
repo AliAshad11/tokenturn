@@ -47,7 +47,7 @@ export default function Logo({ size = 40, tagline = false, idSuffix = "tt" }) {
       <LogoMark size={size} idSuffix={idSuffix} />
       <span>
         TokenTurn
-        {tagline ? <small>Calm queues for busy clinics</small> : null}
+        {tagline ? <small>Token queue for small clinics</small> : null}
       </span>
     </span>
   );

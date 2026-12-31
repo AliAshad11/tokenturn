@@ -14,11 +14,14 @@ export default function Footer() {
       <div className="footer-grid">
         <div>
           <p className="footer-brand"><Logo size={44} idSuffix="footer" /></p>
-          <p>A calm, smart patient queue for small clinics — token numbers, a live waiting-room display, and honest wait-time predictions.</p>
+          <p>A simple token queue for small clinics: reception adds walk-in patients, each gets a token number, and the waiting-room screen shows whose turn it is.</p>
         </div>
         <nav aria-label="Product">
           <h2>Product</h2>
+          <Link href="/how-it-works">How it works</Link>
           <Link href="/features">Features</Link>
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/faq">FAQ</Link>
           <Link href="/display">Waiting-room display</Link>
           {user === undefined ? (
             <span className="nav-auth-placeholder" aria-hidden="true" />
@@ -34,15 +37,18 @@ export default function Footer() {
             </>
           )}
         </nav>
-        <nav aria-label="Open source">
-          <h2>Open source</h2>
-          <a href="https://github.com/AliAshad11/tokenturn">GitHub repository</a>
-          <a href="https://github.com/AliAshad11/tokenturn/blob/main/CONTRIBUTING.md">Contributing guide</a>
-          <a href="https://github.com/AliAshad11/tokenturn/issues">Issues</a>
-          <Link href="/blog">Guides</Link>
-          <Link href="/pricing">Pricing</Link>
-          <Link href="/privacy">Privacy</Link>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <Link href="/about">About</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/contact">Contact</Link>
+          <a href="https://github.com/AliAshad11/tokenturn">GitHub</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Service</Link>
+          <Link href="/refund-policy">Refund Policy</Link>
         </nav>
       </div>
       <div className="footer-base">
