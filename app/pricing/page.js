@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PricingPlans from "@/components/PricingPlans";
+import PaddleInit from "@/components/PaddleInit";
 import { PAGES, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(PAGES.pricing);
@@ -14,6 +15,7 @@ export default function Pricing() {
         analytics and notifications. Paid plans are billed monthly in USD through Paddle, our merchant of
         record, and renew automatically until you cancel.
       </p>
+      <PaddleInit />
       <PricingPlans />
       <p className="hint" style={{ marginTop: 26 }}>
         Still deciding whether a token queue beats your notebook? Our{" "}
