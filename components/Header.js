@@ -43,6 +43,7 @@ export default function Header() {
 
   return (
     <header className="site-header">
+     <div className="header-inner">
       <Link href="/" className="brand" aria-label="TokenTurn home">
         <Logo size={42} tagline idSuffix="header" />
       </Link>
@@ -77,6 +78,7 @@ export default function Header() {
           </>
         )}
       </nav>
+     </div>
     </header>
   );
 }

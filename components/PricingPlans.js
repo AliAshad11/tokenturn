@@ -53,10 +53,12 @@ export default function PricingPlans() {
   const subscriptionStatus = billing?.subscriptionStatus || null;
   const checkoutConfigured = billing?.configured;
   const isAdmin = user?.role === "admin";
-  const subscribed = Boolean(
-    currentPlan !== "free" && subscriptionStatus &&
-    !["canceled", "cancelled", "none"].includes(subscriptionStatus)
-  );
+  // A real, cancellable subscription exists only when Paddle created one.
+  // Demo/admin-assigned paid plans have no Paddle subscription: nothing to
+  // cancel, no charge — say so honestly instead of faking billing state.
+  const hasPaddleSubscription = Boolean(billing?.hasPaddleSubscription);
+  const subscribed = hasPaddleSubscription && currentPlan !== "free";
+  const paidWithoutSubscription = currentPlan !== "free" && !hasPaddleSubscription && Boolean(billing);
 
   async function checkout(planId) {
     setBusy(planId);
@@ -113,16 +115,20 @@ export default function PricingPlans() {
     if (p.id === "free") {
       if (!user) return <Link className="btn btn-ghost" href="/signup">Start free</Link>;
       if (currentPlan === "free") return <button className="btn btn-ghost" disabled>Current plan</button>;
-      return <button className="btn btn-ghost" disabled>Cancel paid plan to return to Free</button>;
+      if (subscribed && isAdmin) {
+        return (
+          <button className="btn btn-ghost" onClick={openPortal} disabled={busy !== ""}>
+            {busy === "portal" ? <><span className="spinner" aria-hidden="true" /> Opening…</> : "Cancel paid plan"}
+          </button>
+        );
+      }
+      return <button className="btn btn-ghost" disabled>Not your current plan</button>;
     }
     if (!user) return <Link className="btn btn-amber" href="/signup">Sign up to subscribe</Link>;
+    if (currentPlan === p.id) return <button className="btn btn-ghost" disabled>Current plan</button>;
     if (!isAdmin) return <button className="btn btn-ghost" disabled>Clinic admin only</button>;
-    if (currentPlan === p.id && subscribed) return <button className="btn btn-ghost" disabled>Current plan</button>;
-    const label = currentPlan === p.id
-      ? `Subscribe to ${p.name}`
-      : currentPlan === "free"
-        ? `Subscribe to ${p.name}`
-        : `Switch to ${p.name}`;
+    if (checkoutConfigured === false) return <button className="btn btn-ghost" disabled>Checkout being set up</button>;
+    const label = currentPlan === "free" ? `Subscribe to ${p.name}` : `Switch to ${p.name}`;
     return (
       <button className="btn btn-amber" onClick={() => checkout(p.id)} disabled={busy !== ""}>
         {busy === p.id ? <><span className="spinner" aria-hidden="true" /> Opening checkout…</> : label}
@@ -141,7 +147,9 @@ export default function PricingPlans() {
       {user && clinic && (
         <p className="alert alert-info" role="status">
           Your clinic ({clinic.name}) is on the <strong>{planName(currentPlan)}</strong> plan
-          {subscriptionStatus ? <> · subscription: <strong>{STATUS_LABEL[subscriptionStatus] || subscriptionStatus}</strong></> : null}.
+          {hasPaddleSubscription && subscriptionStatus ? <> · subscription: <strong>{STATUS_LABEL[subscriptionStatus] || subscriptionStatus}</strong></> : null}
+          {paidWithoutSubscription ? <> · no Paddle subscription — this plan is {clinic.demo ? "the demo plan" : "assigned by TokenTurn"}, so there is no charge and nothing to cancel</> : null}
+          {isAdmin && checkoutConfigured === false ? <>. Checkout is being set up — <Link href="/contact">contact us</Link> and we will help you subscribe</> : null}.
           {subscribed && (
             <>
               {" "}
@@ -156,11 +164,6 @@ export default function PricingPlans() {
         <p className="alert alert-info" role="status">
           You are logged in as {user.role}. Only your clinic admin can subscribe or manage billing —
           please ask your admin to open this page.
-        </p>
-      )}
-      {isAdmin && checkoutConfigured === false && (
-        <p className="alert alert-info" role="status">
-          Checkout is being set up — <Link href="/contact">contact us</Link> and we will help you subscribe.
         </p>
       )}
       {notice && (

@@ -18,7 +18,7 @@ export default function AuthProvider({ children }) {
 
   const refresh = useCallback(async () => {
     try {
-      const r = await fetch("/api/auth/me");
+      const r = await fetch("/api/auth/me", { cache: "no-store" });
       const d = await r.json();
       setUser(d.user || null);
       setClinic(d.clinic || null);

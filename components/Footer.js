@@ -52,7 +52,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className="footer-base">
-        <span>© {new Date().getFullYear()} TokenTurn · MIT License</span>
+        <span>{`© ${new Date().getFullYear()} TokenTurn · MIT License`}</span>
         <span>Built by <a href="https://github.com/AliAshad11">Ali Ashhad</a></span>
       </div>
     </footer>
