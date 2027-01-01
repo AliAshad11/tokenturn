@@ -1,4 +1,14 @@
 "use client";
+async function openPaddleOverlay(transactionId, clientToken) {
+  if (!transactionId || !clientToken) return false;
+  for (let i = 0; i < 50 && !window.Paddle; i++) await new Promise(r => setTimeout(r, 200));
+  if (!window.Paddle) return false;
+  if (clientToken.startsWith("test_")) window.Paddle.Environment.set("sandbox");
+  window.Paddle.Initialize({ token: clientToken });
+  window.Paddle.Checkout.open({ transactionId });
+  return true;
+}
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "./AuthProvider";
@@ -65,9 +75,14 @@ export default function PricingPlans() {
     setNotice(null);
     try {
       const { res, data } = await postJson("/api/billing/checkout", { plan: planId });
+      if (res.ok && await openPaddleOverlay(data.transactionId, data.clientToken)) {
+        setNotice({ kind: "info", text: "Paddle checkout opened. Your plan unlocks automatically after payment is confirmed." });
+        setBusy("");
+        return;
+      }
       if (res.ok && data.url) {
         window.location.assign(data.url);
-        return; // keep the button busy while the browser leaves
+        return;
       }
       if (res.status === 503) {
         setNotice({ kind: "info", text: "Checkout is being set up — please contact us and we will help you subscribe." });

@@ -15,8 +15,8 @@ export async function POST(req) {
   const clinic = auth.db.clinics.find((c) => c.id === auth.user.clinicId);
   if (!clinic) return fail("Clinic not found.", 404);
   try {
-    const { url } = await createCheckout({ clinic, plan: b.plan, user: auth.user });
-    return json({ configured: true, url });
+    const { url, transactionId } = await createCheckout({ clinic, plan: b.plan, user: auth.user });
+    return json({ configured: true, url, transactionId, clientToken: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN || null });
   } catch (e) {
     if (e instanceof PaddleError) return json({ configured: e.code !== "not_configured", error: e.message }, e.status);
     return fail("Could not start checkout. Please try again.", 502);

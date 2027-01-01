@@ -17,7 +17,7 @@ const groups = [
     "Refreshes itself; runs on any TV, tablet or monitor with a browser",
     "Patients need no app, account or login",
   ]],
-  ["clock", "Wait estimates and triage suggestions", [
+  ["clock", "Wait estimates and queue priority flags", [
     "Estimated waits from your clinic's real consultation times, by visit type",
     "Red-flag keywords (chest pain, breathing trouble) suggest urgent priority",
     "Every suggestion explains itself, and staff can always override it",

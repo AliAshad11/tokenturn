@@ -28,7 +28,7 @@ export default function About() {
           <h2 style={{ fontSize: "1.35rem", marginTop: 0 }}>What it does not do</h2>
           <p>
             TokenTurn is not a hospital system, not a medical-records system, and not an appointment
-            platform. It does not diagnose anything, and its triage suggestions never replace your
+            platform. It does not diagnose anything, and its queue priority flags never replace your
             staff&rsquo;s judgement. Keeping the scope small is deliberate: a queue tool your receptionist
             can learn in minutes and trust on a busy Monday morning.
           </p>

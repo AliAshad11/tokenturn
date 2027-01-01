@@ -163,6 +163,16 @@ export default function Home() {
         </p>
       </section>
 
+      <section className="section" aria-labelledby="software-only-heading">
+        <h2 id="software-only-heading">Software only — no medical services</h2>
+        <p className="lead">
+          TokenTurn is queue-management software. We do not provide medical advice, diagnosis,
+          treatment, or any healthcare or professional service, and we are not a clinic or
+          healthcare provider. Clinics use TokenTurn only to organise their walk-in queue;
+          all care decisions remain with the clinic and its qualified staff.
+        </p>
+      </section>
+
       <section className="section" aria-labelledby="cta-heading">
         <div className="cta-band">
           <div>
