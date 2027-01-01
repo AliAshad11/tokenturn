@@ -1,16 +1,7 @@
 import Link from "next/link";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Privacy Policy",
-  description: "How TokenTurn handles clinic and patient data: privacy-safe waiting-room display, hashed passwords, Paddle payments, no selling data, no advertising trackers.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/privacy", siteName: "TokenTurn",
-    title: "TokenTurn Privacy Policy",
-    description: "What TokenTurn stores, what the public screen shows, and how payments are handled by Paddle.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.privacy);
 
 export default function Privacy() {
   return (

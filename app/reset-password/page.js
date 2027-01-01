@@ -1,12 +1,8 @@
 import { Suspense } from "react";
 import ResetPasswordForm from "@/components/ResetPasswordForm";
+import { PRIVATE_PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Reset Password",
-  description: "Choose a new TokenTurn password using the one-time link sent to your email.",
-  alternates: { canonical: "/reset-password" },
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata(PRIVATE_PAGES.resetPassword);
 
 export default function Page() {
   return (

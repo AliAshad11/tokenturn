@@ -20,11 +20,12 @@ function DisplayBoard() {
   }, [clinicId]);
 
   if (error) return <div className="wrap section"><div className="empty"><h1>Display unavailable</h1><p>{error}</p></div></div>;
-  if (!data) return <div className="wrap section"><div className="skeleton" style={{ height: 320 }} /><p className="hint">Loading waiting-room display…</p></div>;
+  if (!data) return <div className="wrap section"><h1 className="sr-only">Waiting-room display</h1><div className="skeleton" style={{ height: 320 }} /><p className="hint">Loading waiting-room display…</p></div>;
   return (
     <div className="wrap">
       <section className="display-shell" aria-live="polite">
-        <p className="eyebrow display-brand" style={{ color: "#f5b942" }}><LogoMark size={34} idSuffix="display" /> {data.clinic.name} · Waiting room</p>
+        <h1 className="sr-only">{data.clinic.name} waiting-room display</h1>
+        <p className="eyebrow display-brand" style={{ color: "#f5b942" }}><LogoMark size={34} idSuffix="display" decorative /> {data.clinic.name} · Waiting room</p>
         <p style={{ fontSize: "1.3rem", margin: "8px 0 0" }}>Now serving</p>
         {data.nowServing ? (<>
           <div className="display-now" key={data.nowServing.token}>{data.nowServing.token}</div>

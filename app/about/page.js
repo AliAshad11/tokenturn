@@ -1,16 +1,7 @@
 import Link from "next/link";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About",
-  description: "TokenTurn is a simple token queue for small clinics, built by Ali Ashhad. Why it exists, how it is built, and what it deliberately does not do.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/about", siteName: "TokenTurn",
-    title: "About TokenTurn",
-    description: "A simple token queue for small clinics, built by Ali Ashhad.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.about);
 
 export default function About() {
   return (

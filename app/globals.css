@@ -139,8 +139,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .card-title svg{color:var(--teal);flex-shrink:0}
 .empty-small{padding:22px 16px}
 .empty-small svg{color:var(--teal)}
-.blog-card h2 a{color:var(--deep);text-decoration:none}
-.blog-card h2 a:hover{color:var(--teal);text-decoration:underline}
+.blog-card h2 a,.blog-card h3 a{color:var(--deep);text-decoration:none}
+.blog-card h2 a:hover,.blog-card h3 a:hover{color:var(--teal);text-decoration:underline}
 .prose{max-width:74ch}
 .prose p,.prose li{line-height:1.75}
 .prose h2{margin-top:1.4em}

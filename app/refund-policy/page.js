@@ -1,16 +1,7 @@
 import Link from "next/link";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Refund Policy",
-  description: "TokenTurn refund policy: 14-day goodwill refund on your first subscription payment, refunds processed through Paddle, how to cancel, and what happens after a refund.",
-  alternates: { canonical: "/refund-policy" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/refund-policy", siteName: "TokenTurn",
-    title: "TokenTurn Refund Policy",
-    description: "14-day goodwill refund on your first subscription payment, processed through Paddle.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.refundPolicy);
 
 export default function RefundPolicy() {
   return (

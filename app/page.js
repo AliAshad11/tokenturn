@@ -1,18 +1,10 @@
 import Link from "next/link";
 import Icon from "@/components/Icons";
 import { PURPOSE, PLANS_DISPLAY, FAQS } from "@/components/siteData";
+import { GuideCards } from "@/components/GuideExtras";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "TokenTurn — A Simple Token Queue for Small Clinics",
-  description: PURPOSE,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/", siteName: "TokenTurn",
-    title: "TokenTurn — A Simple Token Queue for Small Clinics",
-    description: PURPOSE,
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.home);
 
 const features = [
   ["ticket", "A token for every walk-in", "Reception adds the patient and TokenTurn issues a token like A-014. Patients watch the screen instead of crowding the desk."],
@@ -154,6 +146,20 @@ export default function Home() {
         </div>
         <p style={{ marginTop: 24 }}>
           <Link className="btn btn-ghost" href="/faq">Read all questions and answers</Link>
+        </p>
+      </section>
+
+
+      <section className="section" aria-labelledby="guides-heading">
+        <p className="eyebrow">Guides for clinic teams</p>
+        <h2 id="guides-heading">Run a calmer clinic, with or without us</h2>
+        <p className="lead">
+          Practical, no-jargon guides on token systems, paper registers, waiting times and walk-in
+          queues — written for receptionists, doctors and clinic owners.
+        </p>
+        <GuideCards headingLevel={3} />
+        <p style={{ marginTop: 24 }}>
+          <Link className="btn btn-ghost" href="/blog">Browse all guides</Link>
         </p>
       </section>
 

@@ -1,17 +1,8 @@
 import Link from "next/link";
 import { FAQS } from "@/components/siteData";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Frequently Asked Questions",
-  description: "Answers about TokenTurn: how the token queue works, display hardware, staff roles, patient privacy, Paddle payments, cancellation and refunds.",
-  alternates: { canonical: "/faq" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/faq", siteName: "TokenTurn",
-    title: "TokenTurn — Frequently Asked Questions",
-    description: "How the token queue works, display hardware, roles, privacy, payments, cancellation and refunds.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.faq);
 
 const faqJsonLd = {
   "@context": "https://schema.org",

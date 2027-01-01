@@ -1,16 +1,7 @@
 import Link from "next/link";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "How TokenTurn Works",
-  description: "How TokenTurn runs a small clinic queue: reception adds walk-in patients, each gets a token number, the doctor calls them in order, and the waiting-room screen shows whose turn it is.",
-  alternates: { canonical: "/how-it-works" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/how-it-works", siteName: "TokenTurn",
-    title: "How TokenTurn Works",
-    description: "Reception adds walk-ins, each patient gets a token, the doctor calls them in order, and the waiting-room screen shows whose turn it is.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.howItWorks);
 
 const steps = [
   ["1. Create your clinic and add your team",

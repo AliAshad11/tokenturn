@@ -1,17 +1,8 @@
 import Link from "next/link";
 import Icon from "@/components/Icons";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Features",
-  description: "TokenTurn features for small clinics: token numbers for walk-ins, waiting-room display, wait estimates, urgent-priority suggestions, staff roles, analytics and end-of-day summaries.",
-  alternates: { canonical: "/features" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/features", siteName: "TokenTurn",
-    title: "TokenTurn Features",
-    description: "Tokens, waiting-room display, wait estimates, urgent-priority suggestions, roles and summaries for small clinics.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.features);
 
 const groups = [
   ["ticket", "Reception desk", [
@@ -79,6 +70,12 @@ export default function Features() {
       <p style={{ marginTop: 26, display: "flex", gap: 12, flexWrap: "wrap" }}>
         <Link className="btn btn-amber" href="/signup">Start free today</Link>
         <Link className="btn btn-ghost" href="/how-it-works">See how it works</Link>
+      </p>
+      <p className="hint" style={{ marginTop: 22 }}>
+        Planning your queue? Read our guides on{" "}
+        <Link href="/blog/walk-in-patient-queue-management-tips">walk-in patient queue management</Link>{" "}
+        and <Link href="/blog/reduce-patient-waiting-time-clinic">reducing patient waiting time</Link>,
+        or compare a <Link href="/blog/clinic-token-system-vs-paper-register">token system with a paper register</Link>.
       </p>
     </div>
   );

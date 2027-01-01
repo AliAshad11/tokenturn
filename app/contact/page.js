@@ -1,16 +1,7 @@
 import ContactForm from "@/components/ContactForm";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contact",
-  description: "Contact TokenTurn: questions about the small-clinic token queue, setup help, billing or refunds. Send a message and we reply by email.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/contact", siteName: "TokenTurn",
-    title: "Contact TokenTurn",
-    description: "Questions about the token queue, setup help, billing or refunds — send us a message.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.contact);
 
 export default function Contact() {
   return (

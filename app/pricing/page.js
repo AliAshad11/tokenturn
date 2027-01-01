@@ -1,16 +1,8 @@
+import Link from "next/link";
 import PricingPlans from "@/components/PricingPlans";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Pricing",
-  description: "TokenTurn pricing: Free $0, Pro $9/month and Clinic Plus $19/month (USD) for small clinic token queues. Billed through Paddle, cancel anytime, 14-day goodwill refund on your first subscription.",
-  alternates: { canonical: "/pricing" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/pricing", siteName: "TokenTurn",
-    title: "TokenTurn Pricing",
-    description: "Free $0, Pro $9/month, Clinic Plus $19/month (USD). Billed through Paddle, cancel anytime.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.pricing);
 
 export default function Pricing() {
   return (
@@ -23,6 +15,13 @@ export default function Pricing() {
         record, and renew automatically until you cancel.
       </p>
       <PricingPlans />
+      <p className="hint" style={{ marginTop: 26 }}>
+        Still deciding whether a token queue beats your notebook? Our{" "}
+        <Link href="/blog/clinic-token-system-vs-paper-register">clinic token system vs paper register</Link>{" "}
+        comparison is honest about where paper is still enough, and the{" "}
+        <Link href="/blog/clinic-token-system-for-small-clinics">setup guide</Link> shows what switching
+        actually involves. More on <Link href="/how-it-works">how TokenTurn works</Link>.
+      </p>
     </div>
   );
 }

@@ -1,11 +1,7 @@
 import ForgotPasswordForm from "@/components/ForgotPasswordForm";
+import { PRIVATE_PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Forgot Password",
-  description: "Request a TokenTurn password reset link by email.",
-  alternates: { canonical: "/forgot-password" },
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata(PRIVATE_PAGES.forgotPassword);
 
 export default function Page() {
   return <ForgotPasswordForm />;

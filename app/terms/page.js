@@ -1,16 +1,7 @@
 import Link from "next/link";
+import { PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Terms of Service",
-  description: "TokenTurn terms of service: accounts and roles, acceptable use, plans and Paddle billing, auto-renewal, cancellation, availability and liability.",
-  alternates: { canonical: "/terms" },
-  openGraph: {
-    type: "website", url: "https://tokenturn.vercel.app/terms", siteName: "TokenTurn",
-    title: "TokenTurn Terms of Service",
-    description: "Accounts, acceptable use, plans, Paddle billing, auto-renewal and cancellation.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "TokenTurn waiting-room queue board" }],
-  },
-};
+export const metadata = pageMetadata(PAGES.terms);
 
 export default function Terms() {
   return (

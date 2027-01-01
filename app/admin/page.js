@@ -1,11 +1,7 @@
 import AdminPanel from "@/components/AdminPanel";
+import { PRIVATE_PAGES, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Platform Admin",
-  description: "TokenTurn platform admin panel: clinics, users, payment events, contact messages and email log.",
-  alternates: { canonical: "/admin" },
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata(PRIVATE_PAGES.admin);
 
 export default function AdminPage() {
   return (

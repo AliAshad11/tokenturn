@@ -1,3 +1,5 @@
 import AuthForm from "@/components/AuthForm";
-export const metadata={title:"Log in",alternates:{canonical:"/login"}};
-export default function Page(){return <AuthForm mode="login"/>;}
+import { PRIVATE_PAGES, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(PRIVATE_PAGES.login);
+export default function Page() { return <AuthForm mode="login" />; }
